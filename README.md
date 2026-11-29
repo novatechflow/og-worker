@@ -60,4 +60,4 @@ curl -sI "https://og.novatechflow.com/card?title=Hello&topic=Science"
 # expect: HTTP/2 200, content-type: image/png
 ```
 
-Then switch the Blogger theme so post pages use the Worker URL (see the snippet kept with the site notes).
+Then switch the Blogger theme so post pages use the Worker URL (see `theme/post-og-snippet.xml`).

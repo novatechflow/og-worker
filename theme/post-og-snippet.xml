@@ -1,0 +1,28 @@
+<!--
+  Post-page share cards via the og.novatechflow.com Worker.
+  APPLY ONLY AFTER https://og.novatechflow.com/card?title=Hello returns 200 image/png.
+
+  File: theme-new-october-26.xml, <head>, the "Open Graph and Twitter" block (line 42 today).
+  Replace the whole second <b:with ... var='shareImage'> opening line with the line below.
+  Nothing else changes: og:image and twitter:image already read data:shareImage, and
+  og:image:width/height (1200/630) are already set and stay correct.
+
+  Behaviour:
+  - Post pages (data:view.isPost): Worker card with the post title. params() writes the
+    query string and form-encodes the title (spaces as +, & and non-ASCII percent-encoded),
+    which the Worker decodes with URLSearchParams.
+  - Static pages: their featured image resized to 1200x630, else the default card.
+  - Homepage, labels, search, archive: the default card.
+
+  Topic chip: left out on purpose. Labels are only available as data:post.labels inside the
+  Blog widget; data:view in <head> has no labels, so the head cannot pick the topic label.
+  The Worker still accepts &topic= if a way is found later.
+-->
+  <b:with value='data:view.isPost ? params(&quot;https://og.novatechflow.com/card&quot;, { title: data:view.title }) : (data:view.featuredImage ? resizeImage(data:view.featuredImage, 1200, &quot;1200:630&quot;) : &quot;https://novatechflow.github.io/og-worker/default.png&quot;)' var='shareImage'>
+
+<!--
+  Optional, same time: BlogPosting schema image (line 1878 today) falls back to the default
+  card for posts without an image. To use the post card there too, replace the b:else branch
+  text "https://novatechflow.github.io/og-worker/default.png" with:
+  <b:eval expr='params(&quot;https://og.novatechflow.com/card&quot;, { title: data:post.title })'/>
+-->
