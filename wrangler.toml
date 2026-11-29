@@ -1,0 +1,14 @@
+name = "novatechflow-og"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Bundle the Inter fonts as ArrayBuffers.
+rules = [{ type = "Data", globs = ["**/*.ttf"], fallthrough = false }]
+
+# Custom domain. Wrangler creates the DNS record and certificate for og.novatechflow.com
+# on deploy, as long as the novatechflow.com zone is in the same Cloudflare account.
+routes = [{ pattern = "og.novatechflow.com", custom_domain = true }]
+
+[vars]
+DEFAULT_CARD_URL = "https://novatechflow.github.io/og-worker/default.png"
